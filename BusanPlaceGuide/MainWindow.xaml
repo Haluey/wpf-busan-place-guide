@@ -1,8 +1,8 @@
-﻿<controls:MetroWindow
+﻿<mah:MetroWindow
     x:Class="BusanPlaceGuide.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -17,9 +17,27 @@
     GlowBrush="{DynamicResource MahApps.Brushes.Accent}"
     BorderThickness="1"
     ResizeMode="CanResizeWithGrip"
-    FontFamily="Pretendard, Malgun Gothic, Segoe UI">
+    FontFamily="Pretendard, Malgun Gothic, Segoe UI" Loaded="MetroWindow_Loaded">
 
-    <controls:MetroWindow.Resources>
+    <mah:MetroWindow.TitleTemplate>
+        <DataTemplate>
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <iconPacks:PackIconFontAwesome Kind="LandmarkSolid"
+                                               Width="16"
+                                               Height="16"
+                                               Margin="8,0"
+                                               Foreground="White"/>
+
+                <TextBlock Text="{Binding}"
+                           VerticalAlignment="Center"
+                           Foreground="White"
+                           FontSize="13"/>
+            </StackPanel>
+        </DataTemplate>
+    </mah:MetroWindow.TitleTemplate>
+    
+    <mah:MetroWindow.Resources>
         <!-- ── 색상 팔레트 ── -->
         <SolidColorBrush x:Key="PrimaryBrush"       Color="#1B3F6E"/>
         <SolidColorBrush x:Key="PrimaryLightBrush"  Color="#2A5FA8"/>
@@ -61,7 +79,7 @@
             <Setter Property="Padding"     Value="16,0"/>
             <Setter Property="FontSize"    Value="13"/>
             <Setter Property="FontWeight"  Value="Medium"/>
-            <Setter Property="controls:ControlsHelper.CornerRadius" Value="6"/>
+            <Setter Property="mah:ControlsHelper.CornerRadius" Value="6"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
@@ -78,7 +96,7 @@
             <Setter Property="Width"            Value="30"/>
             <Setter Property="Padding"          Value="0"/>
             <Setter Property="FontSize"         Value="13"/>
-            <Setter Property="controls:ControlsHelper.CornerRadius" Value="5"/>
+            <Setter Property="mah:ControlsHelper.CornerRadius" Value="5"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background"  Value="{StaticResource SurfaceBrush}"/>
@@ -89,13 +107,13 @@
         </Style>
 
         <!-- ── NumericUpDown ── -->
-        <Style x:Key="CompactNumericStyle" TargetType="controls:NumericUpDown">
+        <Style x:Key="CompactNumericStyle" TargetType="mah:NumericUpDown">
             <Setter Property="Width"           Value="80"/>
             <Setter Property="Height"          Value="30"/>
             <Setter Property="FontSize"        Value="13"/>
             <Setter Property="Minimum"         Value="1"/>
             <Setter Property="HideUpDownButtons" Value="False"/>
-            <Setter Property="controls:ControlsHelper.CornerRadius" Value="5"/>
+            <Setter Property="mah:ControlsHelper.CornerRadius" Value="5"/>
             <Setter Property="BorderBrush"     Value="{StaticResource BorderBrush}"/>
         </Style>
 
@@ -169,7 +187,7 @@
             <Setter Property="MinWidth"   Value="24"/>
             <Setter Property="TextAlignment" Value="Center"/>
         </Style>
-    </controls:MetroWindow.Resources>
+    </mah:MetroWindow.Resources>
 
     <Grid Background="{StaticResource SurfaceBrush}">
         <Grid.RowDefinitions>
@@ -230,7 +248,7 @@
                                    Style="{StaticResource SectionLabelStyle}"
                                    Margin="0,0,8,0"
                                    VerticalAlignment="Center"/>
-                        <controls:NumericUpDown x:Name="NumPage"
+                        <mah:NumericUpDown x:Name="NumPage"
                                                 Style="{StaticResource CompactNumericStyle}"
                                                 Value="1"/>
                     </StackPanel>
@@ -244,11 +262,12 @@
                                    Style="{StaticResource SectionLabelStyle}"
                                    Margin="0,0,8,0"
                                    VerticalAlignment="Center"/>
-                        <controls:NumericUpDown x:Name="NumPageSize"
-                                                Style="{StaticResource CompactNumericStyle}"
-                                                Value="10"
-                                                Minimum="1"
-                                                Maximum="100"/>
+                        <mah:NumericUpDown x:Name="NumPageSize"
+                                            Style="{StaticResource CompactNumericStyle}"
+                                            Value="10"
+                                            Minimum="1"
+                                            Maximum="100"
+                                            Interval="10"/>
                     </StackPanel>
 
                     <!-- 검색 버튼 -->
@@ -312,13 +331,13 @@
                 </DataGridTextColumn>
 
                 <!-- 대표이미지 -->
-                <DataGridTemplateColumn Header="이미지" Width="80" CanUserSort="False">
+                <DataGridTemplateColumn Header="이미지" Width="110" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border Margin="10,6"
                                     CornerRadius="6"
                                     ClipToBounds="True"
-                                    Width="56" Height="46">
+                                    Width="76" Height="46">
                                 <Image Source="{Binding MAIN_IMG_THUMB}"
                                        Stretch="UniformToFill"
                                        RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -329,7 +348,7 @@
 
                 <!-- 명소명 -->
                 <DataGridTextColumn Header="명소명"
-                                    Binding="{Binding MAIN_TITLE}"
+                                    Binding="{Binding DisplayTitle}"
                                     Width="*">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
@@ -344,7 +363,7 @@
                 </DataGridTextColumn>
 
                 <!-- 구군 -->
-                <DataGridTemplateColumn Header="구군" Width="90">
+                <DataGridTemplateColumn Header="구군" Width="96">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border Style="{StaticResource BadgeStyle}" Margin="12,0">
@@ -360,7 +379,7 @@
                 <!-- 주소 -->
                 <DataGridTextColumn Header="주소"
                                     Binding="{Binding ADDR1}"
-                                    Width="240">
+                                    Width="320">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="FontSize"   Value="12"/>
@@ -373,7 +392,7 @@
                 </DataGridTextColumn>
 
                 <!-- 상세보기 버튼 -->
-                <DataGridTemplateColumn Header="" Width="70" CanUserSort="False">
+                <DataGridTemplateColumn Header="" Width="80" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Style="{StaticResource OutlineButtonStyle}"
@@ -430,7 +449,7 @@
               Visibility="Collapsed"
               Panel.ZIndex="10">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <controls:ProgressRing IsActive="True"
+                <mah:ProgressRing IsActive="True"
                                        Width="36" Height="36"
                                        Foreground="{StaticResource AccentBrush}"
                                        Margin="0,0,0,10"/>
@@ -489,4 +508,4 @@
             </Grid>
         </Border>
     </Grid>
-</controls:MetroWindow>
+</mah:MetroWindow>

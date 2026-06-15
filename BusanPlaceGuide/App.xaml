@@ -11,30 +11,13 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml"/>
 
-                <!-- 테마: Light + Blue (원하면 Dark로 변경 가능) -->
+                <!-- 테마: Light + Blue -->
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml"/>
 
             </ResourceDictionary.MergedDictionaries>
             
-            <!-- MahApps 오버라이드 -->
-            <!-- 스크롤바 얇게 -->
-            <Style TargetType="ScrollBar" BasedOn="{StaticResource MahApps.Styles.ScrollBar}">
-                <Setter Property="Width"  Value="6"/>
-                <Setter Property="MinWidth" Value="6"/>
-            </Style>
-
             <!-- MetroWindow 타이틀바 배경 색상 -->
             <SolidColorBrush x:Key="MahApps.Brushes.WindowTitle"    Color="#1B3F6E"/>
-            <SolidColorBrush x:Key="MahApps.Brushes.Accent"         Color="#3B8FD4"/>
-            <SolidColorBrush x:Key="MahApps.Brushes.AccentBase"     Color="#1B3F6E"/>
-            <SolidColorBrush x:Key="MahApps.Brushes.Highlight"      Color="#2A5FA8"/>
-            <SolidColorBrush x:Key="MahApps.Brushes.WindowTitleText" Color="White"/>
-
-            <!-- NumericUpDown 버튼 작게 -->
-            <Style TargetType="controls:NumericUpDown"
-                   xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls">
-                <Setter Property="controls:ControlsHelper.CornerRadius" Value="5"/>
-            </Style>
 
         </ResourceDictionary>
     </Application.Resources>

@@ -74,5 +74,13 @@ namespace BusanPlaceGuide
             var win = new DetailWindow(item) { Owner = this };
             win.ShowDialog();
         }
+
+        private async void MetroWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            NumPage.Value = 1;
+            NumPageSize.Value = 10;
+
+            await LoadDataAsync();
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 namespace BusanPlaceGuide.Models
 {
@@ -64,13 +65,29 @@ namespace BusanPlaceGuide.Models
         [JsonPropertyName("ITEMCNTNTS")]
         public string ITEMCNTNTS { get; set; } = "";
 
+        [JsonIgnore]
+        public string DisplayTitle
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(MAIN_TITLE))
+                    return "";
+
+                return Regex.Replace(
+                    MAIN_TITLE,
+                    @"\s*\((?:한|영|중|중간|중번|일)(?:\s*,\s*(?:한|영|중|중간|중번|일))*\)\s*$",
+                    ""
+                );
+            }
+        }
+
         // 카카오맵 URL 헬퍼
         public string KakaoMapUrl =>
-            $"https://map.kakao.com/link/map/{MAIN_TITLE},{LAT},{LNG}";
+            $"https://map.kakao.com/link/map/{Uri.EscapeDataString(DisplayTitle)},{LAT},{LNG}";
 
         // 네이버지도 URL 헬퍼
         public string NaverMapUrl =>
-            $"https://map.naver.com/v5/search/{Uri.EscapeDataString(MAIN_TITLE)}";
+            $"https://map.naver.com/v5/search/{Uri.EscapeDataString(DisplayTitle)}";
     }
 
     public class ApiResponse
