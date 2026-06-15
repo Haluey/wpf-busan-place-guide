@@ -1,0 +1,492 @@
+﻿<controls:MetroWindow
+    x:Class="BusanPlaceGuide.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="부산 명소 탐색기"
+    Height="700"
+    Width="1080"
+    MinHeight="600"
+    MinWidth="900"
+    WindowStartupLocation="CenterScreen"
+    TitleCharacterCasing="Normal"
+    GlowBrush="{DynamicResource MahApps.Brushes.Accent}"
+    BorderThickness="1"
+    ResizeMode="CanResizeWithGrip"
+    FontFamily="Pretendard, Malgun Gothic, Segoe UI">
+
+    <controls:MetroWindow.Resources>
+        <!-- ── 색상 팔레트 ── -->
+        <SolidColorBrush x:Key="PrimaryBrush"       Color="#1B3F6E"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush"  Color="#2A5FA8"/>
+        <SolidColorBrush x:Key="AccentBrush"        Color="#3B8FD4"/>
+        <SolidColorBrush x:Key="AccentLightBrush"   Color="#D6EAFA"/>
+        <SolidColorBrush x:Key="SurfaceBrush"       Color="#F7F8FA"/>
+        <SolidColorBrush x:Key="CardBrush"          Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BorderBrush"        Color="#E4E8EE"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush"   Color="#1A1D23"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B7280"/>
+        <SolidColorBrush x:Key="TextHintBrush"      Color="#A0A8B4"/>
+        <SolidColorBrush x:Key="SelectedRowBrush"   Color="#EBF4FD"/>
+        <SolidColorBrush x:Key="SelectedRowBorder"  Color="#3B8FD4"/>
+        <SolidColorBrush x:Key="HoverRowBrush"      Color="#F4F7FB"/>
+        <SolidColorBrush x:Key="SuccessBrush"       Color="#16A34A"/>
+        <SolidColorBrush x:Key="SuccessLightBrush"  Color="#DCFCE7"/>
+
+        <!-- ── 헤더 텍스트 스타일 ── -->
+        <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"     Value="22"/>
+            <Setter Property="FontWeight"   Value="SemiBold"/>
+            <Setter Property="Foreground"   Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="Margin"     Value="0,0,0,4"/>
+        </Style>
+
+        <!-- ── 검색/입력 버튼 ── -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button}">
+            <Setter Property="Background"  Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground"  Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height"      Value="36"/>
+            <Setter Property="Padding"     Value="16,0"/>
+            <Setter Property="FontSize"    Value="13"/>
+            <Setter Property="FontWeight"  Value="Medium"/>
+            <Setter Property="controls:ControlsHelper.CornerRadius" Value="6"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OutlineButtonStyle" TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button}">
+            <Setter Property="Background"       Value="Transparent"/>
+            <Setter Property="Foreground"       Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderBrush"      Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness"  Value="1"/>
+            <Setter Property="Height"           Value="30"/>
+            <Setter Property="Width"            Value="30"/>
+            <Setter Property="Padding"          Value="0"/>
+            <Setter Property="FontSize"         Value="13"/>
+            <Setter Property="controls:ControlsHelper.CornerRadius" Value="5"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background"  Value="{StaticResource SurfaceBrush}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                    <Setter Property="Foreground"  Value="{StaticResource AccentBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ── NumericUpDown ── -->
+        <Style x:Key="CompactNumericStyle" TargetType="controls:NumericUpDown">
+            <Setter Property="Width"           Value="80"/>
+            <Setter Property="Height"          Value="30"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Minimum"         Value="1"/>
+            <Setter Property="HideUpDownButtons" Value="False"/>
+            <Setter Property="controls:ControlsHelper.CornerRadius" Value="5"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BorderBrush}"/>
+        </Style>
+
+        <!-- ── DataGrid 컬럼 헤더 ── -->
+        <Style x:Key="ColumnHeaderStyle" TargetType="DataGridColumnHeader"
+               BasedOn="{StaticResource MahApps.Styles.DataGridColumnHeader}">
+            <Setter Property="Background"   Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="Foreground"   Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="FontSize"     Value="11"/>
+            <Setter Property="FontWeight"   Value="SemiBold"/>
+            <Setter Property="Height"       Value="38"/>
+            <Setter Property="Padding"      Value="12,0"/>
+            <Setter Property="BorderBrush"  Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+        <!-- ── DataGrid 행 ── -->
+        <Style x:Key="DataGridRowStyle" TargetType="DataGridRow"
+               BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+            <Setter Property="Height"      Value="60"/>
+            <Setter Property="Background"  Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Cursor"      Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource HoverRowBrush}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource SelectedRowBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ── DataGrid 셀 ── -->
+        <Style x:Key="DataGridCellStyle" TargetType="DataGridCell"
+               BasedOn="{StaticResource MahApps.Styles.DataGridCell}">
+            <Setter Property="FontSize"    Value="13"/>
+            <Setter Property="Foreground"  Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Padding"     Value="12,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ── 상태바 텍스트 ── -->
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ── 배지 ── -->
+        <Style x:Key="BadgeStyle" TargetType="Border">
+            <Setter Property="Background"     Value="{StaticResource AccentLightBrush}"/>
+            <Setter Property="CornerRadius"   Value="10"/>
+            <Setter Property="Padding"        Value="8,3"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ── 페이지 번호 표시 텍스트 ── -->
+        <Style x:Key="PageInfoStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="MinWidth"   Value="24"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+    </controls:MetroWindow.Resources>
+
+    <Grid Background="{StaticResource SurfaceBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 헤더 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 툴바 -->
+            <RowDefinition Height="*"/>
+            <!-- 콘텐츠 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 상태바 -->
+        </Grid.RowDefinitions>
+
+        <!-- ════════════════════════════════
+             ROW 0  헤더
+             ════════════════════════════════ -->
+        <Border Grid.Row="0"
+                Background="{StaticResource CardBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 타이틀 영역 -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentLightBrush}"
+                            CornerRadius="8"
+                            Width="38" Height="38"
+                            Margin="0,0,12,0">
+                        <iconPacks:PackIconMaterial Kind="MapMarker"
+                                                   Width="20" Height="20"
+                                                   Foreground="{StaticResource AccentBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="부산 명소 탐색기"
+                                   Style="{StaticResource PageTitleStyle}"/>
+                        <TextBlock Text="부산광역시 공공데이터 OpenAPI"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextHintBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- 오른쪽: 페이지/결과수 컨트롤 + 검색 -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+
+                    <!-- 페이지 번호 -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="페이지"
+                                   Style="{StaticResource SectionLabelStyle}"
+                                   Margin="0,0,8,0"
+                                   VerticalAlignment="Center"/>
+                        <controls:NumericUpDown x:Name="NumPage"
+                                                Style="{StaticResource CompactNumericStyle}"
+                                                Value="1"/>
+                    </StackPanel>
+
+                    <Separator Width="1" Background="{StaticResource BorderBrush}"
+                               Margin="0,0,16,0" VerticalAlignment="Stretch"/>
+
+                    <!-- 결과 수 -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="결과수"
+                                   Style="{StaticResource SectionLabelStyle}"
+                                   Margin="0,0,8,0"
+                                   VerticalAlignment="Center"/>
+                        <controls:NumericUpDown x:Name="NumPageSize"
+                                                Style="{StaticResource CompactNumericStyle}"
+                                                Value="10"
+                                                Minimum="1"
+                                                Maximum="100"/>
+                    </StackPanel>
+
+                    <!-- 검색 버튼 -->
+                    <Button x:Name="BtnSearch"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Width="90"
+                            Click="BtnSearch_Click">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <iconPacks:PackIconMaterial Kind="Magnify"
+                                                       Width="14" Height="14"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,6,0"/>
+                            <TextBlock Text="검색" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ════════════════════════════════
+             ROW 2  데이터그리드
+             ════════════════════════════════ -->
+        <DataGrid Grid.Row="2"
+                  x:Name="DgList"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="{StaticResource BorderBrush}"
+                  VerticalGridLinesBrush="Transparent"
+                  CanUserResizeRows="False"
+                  CanUserReorderColumns="False"
+                  CanUserSortColumns="True"
+                  HeadersVisibility="Column"
+                  ColumnHeaderStyle="{StaticResource ColumnHeaderStyle}"
+                  RowStyle="{StaticResource DataGridRowStyle}"
+                  CellStyle="{StaticResource DataGridCellStyle}"
+                  Background="White"
+                  BorderThickness="0"
+                  RowHeaderWidth="0"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  MouseDoubleClick="DgList_MouseDoubleClick"
+                  SelectionChanged="DgList_SelectionChanged">
+
+            <DataGrid.Columns>
+                <!-- 순번 -->
+                <DataGridTextColumn Header="순번"
+                                    Binding="{Binding UC_SEQ}"
+                                    Width="70"
+                                    CellStyle="{StaticResource DataGridCellStyle}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize"   Value="12"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding"    Value="12,0"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- 대표이미지 -->
+                <DataGridTemplateColumn Header="이미지" Width="80" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Margin="10,6"
+                                    CornerRadius="6"
+                                    ClipToBounds="True"
+                                    Width="56" Height="46">
+                                <Image Source="{Binding MAIN_IMG_THUMB}"
+                                       Stretch="UniformToFill"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- 명소명 -->
+                <DataGridTextColumn Header="명소명"
+                                    Binding="{Binding MAIN_TITLE}"
+                                    Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize"   Value="13"/>
+                            <Setter Property="FontWeight" Value="Medium"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding"    Value="12,0"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- 구군 -->
+                <DataGridTemplateColumn Header="구군" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource BadgeStyle}" Margin="12,0">
+                                <TextBlock Text="{Binding GUGUN_NM}"
+                                           FontSize="11"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           FontWeight="Medium"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- 주소 -->
+                <DataGridTextColumn Header="주소"
+                                    Binding="{Binding ADDR1}"
+                                    Width="240">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize"   Value="12"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding"    Value="12,0"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- 상세보기 버튼 -->
+                <DataGridTemplateColumn Header="" Width="70" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource OutlineButtonStyle}"
+                                    Width="32" Height="28"
+                                    Margin="8,0"
+                                    ToolTip="상세 보기"
+                                    Tag="{Binding}"
+                                    Click="BtnDetail_Click">
+                                <iconPacks:PackIconMaterial Kind="ChevronRight"
+                                                           Width="14" Height="14"
+                                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+
+            <!-- 빈 데이터 메시지 -->
+            <DataGrid.Style>
+                <Style TargetType="DataGrid" BasedOn="{StaticResource MahApps.Styles.DataGrid}">
+                    <Style.Triggers>
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGrid">
+                                        <Grid Background="White">
+                                            <StackPanel HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Opacity="0.45">
+                                                <iconPacks:PackIconMaterial Kind="MapSearchOutline"
+                                                                            Width="48" Height="48"
+                                                                            Foreground="{StaticResource TextHintBrush}"
+                                                                            HorizontalAlignment="Center"
+                                                                            Margin="0,0,0,12"/>
+                                                <TextBlock Text="검색 버튼을 눌러 데이터를 불러오세요"
+                                                           FontSize="14"
+                                                           Foreground="{StaticResource TextHintBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.Style>
+        </DataGrid>
+
+        <!-- 로딩 오버레이 -->
+        <Grid Grid.Row="2"
+              x:Name="LoadingOverlay"
+              Background="#80FFFFFF"
+              Visibility="Collapsed"
+              Panel.ZIndex="10">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <controls:ProgressRing IsActive="True"
+                                       Width="36" Height="36"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       Margin="0,0,0,10"/>
+                <TextBlock Text="데이터 불러오는 중..."
+                           FontSize="13"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ════════════════════════════════
+             ROW 3  상태바
+             ════════════════════════════════ -->
+        <Border Grid.Row="3"
+                Background="{StaticResource CardBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="20,0"
+                Height="32">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- API 연결 상태 -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Ellipse Width="7" Height="7"
+                             Fill="{StaticResource SuccessBrush}"
+                             VerticalAlignment="Center"
+                             Margin="0,0,6,0"/>
+                    <TextBlock x:Name="TbApiStatus"
+                               Text="데이터포털 API 연결됨"
+                               Style="{StaticResource StatusTextStyle}"/>
+                </StackPanel>
+
+                <Separator Grid.Column="1"
+                           Width="1"
+                           Background="{StaticResource BorderBrush}"
+                           Margin="0,6"/>
+
+                <!-- 결과 정보 -->
+                <TextBlock Grid.Column="2"
+                           x:Name="TbStatusMsg"
+                           Text="검색 후 결과가 여기 표시됩니다"
+                           Style="{StaticResource StatusTextStyle}"
+                           Margin="20,0"/>
+
+                <!-- 버전 -->
+                <TextBlock Grid.Column="3"
+                           Text="v1.0.0"
+                           Style="{StaticResource StatusTextStyle}"
+                           Opacity="0.5"/>
+            </Grid>
+        </Border>
+    </Grid>
+</controls:MetroWindow>
